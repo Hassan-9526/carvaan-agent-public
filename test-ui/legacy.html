@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carvaan Agent Test UI</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Old Phase 2 endpoints (dev only) · <a href="/">back to the agent UI</a></p>
+          <h1>Carvaan Agent</h1>
+        </div>
+        <div class="status-pill" id="backendTarget">Backend: checking...</div>
+      </header>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="method">GET</p>
+              <h2>/health</h2>
+            </div>
+            <button id="healthBtn" type="button">Run</button>
+          </div>
+          <pre id="healthOutput" class="output">Click Run to test backend health.</pre>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="method post">POST</p>
+              <h2>/chat</h2>
+            </div>
+            <div class="button-row">
+              <button id="newConversationBtn" type="button" class="secondary">New</button>
+              <button id="chatBtn" type="button">Send</button>
+            </div>
+          </div>
+          <p id="conversationId" class="conversation-id">Conversation: new</p>
+          <label for="chatMessage">Message</label>
+          <textarea id="chatMessage" rows="7" placeholder="Ask Carvaan Agent something...">Hello, what can you do right now?</textarea>
+          <pre id="chatOutput" class="output">Send a message to test the legacy chat endpoint.</pre>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-header">
+            <div>
+              <p class="method post">POST</p>
+              <h2>/tours/plan</h2>
+            </div>
+            <button id="tourPlanBtn" type="button">Plan</button>
+          </div>
+          <div class="form-grid">
+            <label>
+              Start city
+              <input id="startCity" type="text" value="Lahore" />
+            </label>
+            <label>
+              Destination
+              <input id="destination" type="text" value="Hunza" />
+            </label>
+            <label>
+              Days
+              <input id="days" type="number" min="1" max="30" value="5" />
+            </label>
+            <label>
+              Bike
+              <input id="bikeType" type="text" value="Suzuki GS 150" />
+            </label>
+            <label>
+              Budget PKR
+              <input id="budgetPkr" type="number" min="0" value="80000" />
+            </label>
+            <label>
+              Group size
+              <input id="groupSize" type="number" min="1" max="50" value="2" />
+            </label>
+          </div>
+          <label for="tourNotes">Notes</label>
+          <textarea id="tourNotes" rows="4" placeholder="Optional route preferences, constraints, or rider context.">Prefer safer daily distances and scenic stops.</textarea>
+          <pre id="tourPlanOutput" class="output">Create a structured motorcycle tour plan.</pre>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-header">
+            <div>
+              <p class="method warn">VALIDATION</p>
+              <h2>Blank chat request</h2>
+            </div>
+            <button id="blankBtn" type="button">Run</button>
+          </div>
+          <pre id="blankOutput" class="output">This should return validation details from the backend.</pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="/assets/legacy.js"></script>
+  </body>
+</html>

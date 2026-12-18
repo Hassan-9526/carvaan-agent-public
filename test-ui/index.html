@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carvaan Agent · test & demo</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="Settings and chats">
+        <div class="brand">
+          <strong>Carvaan Agent</strong>
+          <span>test &amp; demo UI · <a href="/legacy">old testers</a></span>
+        </div>
+
+        <section class="side-section">
+          <div class="section-head">
+            <h2>Connection</h2>
+            <span id="healthPill" class="pill">checking…</span>
+          </div>
+          <p class="muted small" id="backendTarget"></p>
+          <label for="token">Bearer token</label>
+          <input id="token" type="password" autocomplete="off" placeholder="empty = backend in dev mode" />
+          <button id="useDemoToken" type="button" class="link">Use the demo-world token</button>
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="auto">auto (help + trips)</option>
+            <option value="agent">agent (trips only)</option>
+            <option value="assistant">assistant (help only)</option>
+          </select>
+          <label for="locationPreset">Rider location</label>
+          <select id="locationPreset">
+            <option value="33.6844,73.0479">Islamabad</option>
+            <option value="33.5651,73.0169">Rawalpindi</option>
+            <option value="31.5204,74.3587">Lahore</option>
+            <option value="24.8607,67.0011">Karachi</option>
+            <option value="custom">Custom…</option>
+            <option value="none">No location</option>
+          </select>
+          <div class="row" id="customLocation" hidden>
+            <input id="lat" inputmode="decimal" placeholder="latitude" />
+            <input id="lng" inputmode="decimal" placeholder="longitude" />
+          </div>
+          <button id="geoBtn" type="button" class="link">Use this device's location</button>
+          <label for="timeOverride">Time override (Pakistan time)</label>
+          <input id="timeOverride" type="datetime-local" />
+          <p class="muted small">Empty = now. Set it to replay a dated scenario.</p>
+        </section>
+
+        <section class="side-section">
+          <div class="section-head">
+            <h2>Chats</h2>
+            <button id="newChatBtn" type="button" class="small">New chat</button>
+          </div>
+          <ul id="sessionList" class="session-list"></ul>
+        </section>
+
+        <section class="side-section">
+          <div class="section-head">
+            <h2>Memory</h2>
+            <button id="refreshMemoryBtn" type="button" class="small secondary">Refresh</button>
+          </div>
+          <ul id="memoryList" class="memory-list"></ul>
+          <details>
+            <summary>Learned patterns</summary>
+            <pre id="patterns" class="mono small"></pre>
+          </details>
+          <button id="clearMemoryBtn" type="button" class="small danger">Forget everything</button>
+          <p id="usage" class="muted small"></p>
+        </section>
+
+        <section class="side-section">
+          <div class="section-head">
+            <h2>Demo world</h2>
+            <button id="resetDemoBtn" type="button" class="small secondary">Reset</button>
+          </div>
+          <p class="muted small">
+            Simulated Carvaan Laravel (friends Ali, Sara, Bilal; trips "Naran Weekend Ride", "Murree Chai Run").
+            Start the backend with <code>LARAVEL_BASE_URL=<span id="demoUrl"></span></code> and use the demo token.
+          </p>
+          <h3>Writes sent to Laravel</h3>
+          <ul id="demoWrites" class="writes"></ul>
+        </section>
+      </aside>
+
+      <main class="chat">
+        <header class="chat-head">
+          <button id="toggleSidebar" type="button" class="secondary small" aria-controls="sidebar">☰</button>
+          <div class="chat-title">
+            <h1 id="chatTitle">New chat</h1>
+            <p id="sessionMeta" class="muted small"></p>
+          </div>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <div id="examples" class="examples">
+          <p class="muted small">Try:</p>
+        </div>
+
+        <form id="composer" class="composer">
+          <textarea id="input" rows="2" placeholder="Message Carvaan… (Enter to send, Shift+Enter for a new line)"></textarea>
+          <button id="sendBtn" type="submit">Send</button>
+        </form>
+
+        <details class="debug">
+          <summary>Debug: last request and response</summary>
+          <pre id="debugOut" class="mono small"></pre>
+        </details>
+      </main>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
